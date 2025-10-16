@@ -1,16 +1,21 @@
- 
-import { Carsouel } from "../components/Carsouel"
+
+import { useLocation } from "react-router-dom"
 import { Footer } from "../components/Footer"
 import { Header } from "../components/Header"
-import { Home } from "../pages/Home"
 
-export const Layout = ()=>{
-    return(
+import { AppRouter } from "../RouterDom/AppRouter"
+
+
+export const Layout = () => {
+let location = useLocation()
+let hideComponent = ['/']
+let showComponent = hideComponent.includes(location.pathname.toLowerCase())
+    return (
         <>
-        <Header />
-        <Carsouel />
-        <Home />
-        <Footer />
+            {!showComponent && <Header />}
+            <AppRouter />
+            {!showComponent && <Footer />}
         </>
     )
 }
+// UseLocation 

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 export const Header = ()=>{
     return(
         <>
@@ -9,26 +11,31 @@ export const Header = ()=>{
     </button>
     <div className="collapse navbar-collapse" id="navbarSupportedContent">
       <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+
+{/* HOME PAGE   '/' => indexPage */}
         <li className="nav-item">
-          <a className="nav-link active" aria-current="page" href="#">Home</a>
+          <Link className="nav-link" to="/home" >Home</Link>  
         </li>
+
+      {/* PRoducts */}
         <li className="nav-item">
-          <a className="nav-link" href="#">Link</a>
+          <Link className="nav-link" to="/products">Products</Link>
         </li>
-        <li className="nav-item dropdown">
-          <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown
-          </a>
-          <ul className="dropdown-menu">
-            <li><a className="dropdown-item" href="#">Action</a></li>
-            <li><a className="dropdown-item" href="#">Another action</a></li>
-            <li><hr className="dropdown-divider"/></li>
-            <li><a className="dropdown-item" href="#">Something else here</a></li>
-          </ul>
-        </li>
+        
+      {/* Cart */}
         <li className="nav-item">
-          <a className="nav-link disabled" aria-disabled="true">Disabled</a>
+          <Link className="nav-link " to="/cart">Cart</Link>
         </li>
+{/* userForm */}
+        <li className="nav-item">
+          <a className="nav-link " href="/">UserForm</a>
+        </li>
+
+{/* userList */}
+        <li className="nav-item">
+          <Link className="nav-link " to="/user">userList</Link>
+        </li>
+
       </ul>
       <form className="d-flex" role="search">
         <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
